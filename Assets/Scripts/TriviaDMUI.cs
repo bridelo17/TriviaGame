@@ -18,6 +18,7 @@ public class TriviaDMUI : MonoBehaviour
 
     [Header("References")]
     public TriviaManager manager;
+    public TriviaAudioController audioController;
 
     [Header("Setup Panel")]
     public GameObject setupPanel;
@@ -65,6 +66,9 @@ public class TriviaDMUI : MonoBehaviour
     {
         if (manager == null)
             manager = FindAnyObjectByType<TriviaManager>(FindObjectsInactive.Include);
+
+        if (audioController == null)
+            audioController = FindAnyObjectByType<TriviaAudioController>(FindObjectsInactive.Include);
     }
 
     private void Start()
@@ -118,9 +122,9 @@ public class TriviaDMUI : MonoBehaviour
 
             startingTeamLabel.text = selectedStartingMode switch
             {
-                StartingTeamMode.Team1  => $"Starts First: {t1}",
-                StartingTeamMode.Team2  => $"Starts First: {t2}",
-                _                       => "Starts First: Random"
+                StartingTeamMode.Team1 => $"Starts First: {t1}",
+                StartingTeamMode.Team2 => $"Starts First: {t2}",
+                _                      => "Starts First: Random"
             };
         }
     }
@@ -147,6 +151,9 @@ public class TriviaDMUI : MonoBehaviour
 
     public void ReturnToMainMenu()
     {
+        if (audioController != null)
+            audioController.StopGameplayTheme();
+
         SceneManager.LoadScene(mainMenuSceneName);
     }
 
@@ -155,6 +162,22 @@ public class TriviaDMUI : MonoBehaviour
         string t1 = team1NameInput != null ? team1NameInput.text : "";
         string t2 = team2NameInput != null ? team2NameInput.text : "";
         manager.StartNewGame(t1, t2, selectedStartingMode);
+    }
+
+    public void OnCorrectButtonClicked()
+    {
+        if (audioController != null)
+            audioController.PlayCorrectSound();
+
+        manager.JudgeAnswer(true);
+    }
+
+    public void OnWrongButtonClicked()
+    {
+        if (audioController != null)
+            audioController.PlayIncorrectSound();
+
+        manager.JudgeAnswer(false);
     }
 
     private void HandleTurnReady()
@@ -179,6 +202,9 @@ public class TriviaDMUI : MonoBehaviour
         if (questionText != null) questionText.text = q.questionText;
         if (timerText != null) timerText.color = Color.white;
 
+        if (audioController != null)
+            audioController.StartGameplayTheme();
+
         ResetRevealButton();
         ApplyState(UIState.ActiveQuestion, isTimeUp: false);
     }
@@ -193,6 +219,10 @@ public class TriviaDMUI : MonoBehaviour
     private void HandleTimeUp()
     {
         if (timerText != null) timerText.text = "TIME'S UP!";
+
+        if (audioController != null)
+            audioController.PlayTimesUpSound();
+
         ResetRevealButton();
         ApplyState(UIState.ActiveQuestion, isTimeUp: true);
     }
@@ -219,6 +249,10 @@ public class TriviaDMUI : MonoBehaviour
     private void HandleGameOver(string resultMessage)
     {
         UpdateHeader();
+
+        if (audioController != null)
+            audioController.StopGameplayTheme();
+
         if (gameOverResultText != null) gameOverResultText.text = resultMessage;
         ApplyState(UIState.GameOver, isTimeUp: false);
     }
