@@ -7,6 +7,7 @@ public class TriviaAudioController : MonoBehaviour
     public AudioClip timesUpClip;
     public AudioClip correctClip;
     public AudioClip incorrectClip;
+    public AudioClip victoryClip;
 
     [Header("Volumes")]
     [Range(0f, 1f)] public float gameplayThemeVolume = 0.45f;
@@ -68,6 +69,12 @@ public class TriviaAudioController : MonoBehaviour
     {
         StopGameplayTheme();
         PlaySFX(incorrectClip);
+    }
+
+    public void PlayVictorySound()
+    {
+        StopGameplayTheme();
+        PlaySFX(victoryClip);
     }
 
     private void PlaySFX(AudioClip clip)
