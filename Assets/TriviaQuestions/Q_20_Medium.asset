@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 182b7346a54218d4db7677b889201ea9, type: 3}
   m_Name: Q_20_Medium
   m_EditorClassIdentifier: Assembly-CSharp::TriviaQuestion
-  questionText: What stadium (formerly the Carrier Dome, now the JMA Wireless Dome)
-    is home to SU football, basketball, and lacrosse?
+  questionText: What stadium is home to SU football, basketball, and lacrosse?
   correctAnswer: JMA Wireless Dome (formerly Carrier Dome)
   difficulty: 1

@@ -1260,6 +1260,56 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ca10b0bc6609f014ea40fe8b9f3bed26, type: 2}
   - {fileID: 11400000, guid: 7d23d6146aba698469adb135f7b6b54c, type: 2}
   - {fileID: 11400000, guid: c7a01152ce31ae648baf4362d76a4ec3, type: 2}
+  - {fileID: 11400000, guid: 87d5698298e68dd478386bd03b06d91a, type: 2}
+  - {fileID: 11400000, guid: 6a2659ae28cf86640a4ff2f85b01b4d6, type: 2}
+  - {fileID: 11400000, guid: 1a3bb0d5e26882e4a9f365cb6565654a, type: 2}
+  - {fileID: 11400000, guid: 0f03bffbab1c73e4b973ead72dcce616, type: 2}
+  - {fileID: 11400000, guid: b76a3e1674a0b1347bc2e2a3fedf71ef, type: 2}
+  - {fileID: 11400000, guid: 236d8522da17f1c42a80c561df3ad4f2, type: 2}
+  - {fileID: 11400000, guid: 3463246d011bcf3479bd7c17571e6b76, type: 2}
+  - {fileID: 11400000, guid: 98c052f6c25358a4f8a604e2b9f334ac, type: 2}
+  - {fileID: 11400000, guid: e91d5543e5ee9144ab3135252d15e89f, type: 2}
+  - {fileID: 11400000, guid: 95b420ea9e3be48438c60d9ea8caa37a, type: 2}
+  - {fileID: 11400000, guid: 991eb9bb4e2f7bc49ae8dc378844e319, type: 2}
+  - {fileID: 11400000, guid: c29f13d7853707c459414df428550177, type: 2}
+  - {fileID: 11400000, guid: 6a4ea748846d492498f329863c66dd5a, type: 2}
+  - {fileID: 11400000, guid: af83dc59b40a94e41b1de0bf8bcc6789, type: 2}
+  - {fileID: 11400000, guid: 1fdd91fba51277b41aab06581828b316, type: 2}
+  - {fileID: 11400000, guid: a1adc253da452114995755de4dd03ae1, type: 2}
+  - {fileID: 11400000, guid: ba974b6c28e8045458dd66e660b7fa94, type: 2}
+  - {fileID: 11400000, guid: aac1ae393e865cb40b0413e81adf4b91, type: 2}
+  - {fileID: 11400000, guid: 45b7cb77f84b4bc438cb7dd8650ecf2d, type: 2}
+  - {fileID: 11400000, guid: eaa6dda8e31cc8d4687b42338e50f32e, type: 2}
+  - {fileID: 11400000, guid: 26a977c369c6ae24b9a841b97b97676e, type: 2}
+  - {fileID: 11400000, guid: fa748d75e8bc90f43900e49118ebe8ef, type: 2}
+  - {fileID: 11400000, guid: 5d772a6af186cc34f873e8227ba4c4fc, type: 2}
+  - {fileID: 11400000, guid: d4e43334284aebe4a82603b7571fd754, type: 2}
+  - {fileID: 11400000, guid: b3b89b7a3564f6848931e23f3b9dfd6a, type: 2}
+  - {fileID: 11400000, guid: d731f6eacda525148ba66613be2fdf1c, type: 2}
+  - {fileID: 11400000, guid: 8de58c81b84d342488562759db5c9441, type: 2}
+  - {fileID: 11400000, guid: 5918ae378f352df448e98c06beef4320, type: 2}
+  - {fileID: 11400000, guid: 3b137d8bfcf8f7d4d8a0c2a9cb92a6c0, type: 2}
+  - {fileID: 11400000, guid: f7df64ffb9fdb2746ac54fde0a728b8d, type: 2}
+  - {fileID: 11400000, guid: 285bdb3ac365626419bbd36f4baae025, type: 2}
+  - {fileID: 11400000, guid: e19e192d7c77d3f469f8912295db6ff6, type: 2}
+  - {fileID: 11400000, guid: e8588c0b29068c743a50d9d6997ea520, type: 2}
+  - {fileID: 11400000, guid: 07326f67541f2574db36286230b3c25b, type: 2}
+  - {fileID: 11400000, guid: b62e2349a06ccc64c8ada0fa927838b4, type: 2}
+  - {fileID: 11400000, guid: 3e056afa22408874196963b978f4052a, type: 2}
+  - {fileID: 11400000, guid: 764185019aefe7c4db5d446c59aaf00f, type: 2}
+  - {fileID: 11400000, guid: 79bb26d461db9a84e9b75015558beedf, type: 2}
+  - {fileID: 11400000, guid: 1631b434ebd063046a89a12f7f13a986, type: 2}
+  - {fileID: 11400000, guid: 036c23f9146380b419e83c780fb2fa62, type: 2}
+  - {fileID: 11400000, guid: feadce305d96d1b45a72a9dd5d1651d2, type: 2}
+  - {fileID: 11400000, guid: 36d3742688bbb364da6adae30d0382bb, type: 2}
+  - {fileID: 11400000, guid: 27d5aeb4e1c2c9c45ae6f35e9e08b050, type: 2}
+  - {fileID: 11400000, guid: 355a008eadc060e4b9e830b4a48a7afc, type: 2}
+  - {fileID: 11400000, guid: d8df13a59e2c4a54f8c886140fd96850, type: 2}
+  - {fileID: 11400000, guid: 163a3b66c1d4d6845b4b7ae00cb61479, type: 2}
+  - {fileID: 11400000, guid: 9edb7f2501c69cd4593ba75d9ed6dc65, type: 2}
+  - {fileID: 11400000, guid: 0e007e6000e86bb4bab4a6fb50279235, type: 2}
+  - {fileID: 11400000, guid: f67d898340206ae40ba4b17b0b427e62, type: 2}
+  - {fileID: 11400000, guid: 9d021d0e8864fc7499dc194378c1d5e6, type: 2}
   totalRounds: 1
   questionTimeLimit: 30
   team1Name: Team 1
@@ -11773,21 +11823,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TriviaDMUI
   mainMenuSceneName: MainMenuScene
   manager: {fileID: 343365191}
-  audioController: {fileID: 0}
-  juiceEffects: {fileID: 0}
-  hudEffects: {fileID: 0}
+  audioController: {fileID: 1896624725}
+  juiceEffects: {fileID: 1442960271}
+  hudEffects: {fileID: 1442960273}
   victoryConfetti: {fileID: 0}
   setupPanel: {fileID: 578179141}
   team1NameInput: {fileID: 288529320}
   team2NameInput: {fileID: 986867470}
-  team1FirstButton: {fileID: 0}
-  team2FirstButton: {fileID: 0}
-  randomFirstButton: {fileID: 0}
+  team1FirstButton: {fileID: 1489544718}
+  team2FirstButton: {fileID: 1187014797}
+  randomFirstButton: {fileID: 724008435}
   startingTeamLabel: {fileID: 0}
   headerBarObject: {fileID: 1832833475}
-  roundTurnBoxObject: {fileID: 0}
+  roundTurnBoxObject: {fileID: 941307076}
   roundText: {fileID: 199573517}
-  turnIndicatorText: {fileID: 0}
   team1ScoreText: {fileID: 1642206469}
   team2ScoreText: {fileID: 659779006}
   difficultySelectPanel: {fileID: 2003103869}
@@ -12850,6 +12899,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1896624726}
   - component: {fileID: 1896624725}
+  - component: {fileID: 1896624727}
   m_Layer: 0
   m_Name: AudioController
   m_TagString: Untagged
@@ -12869,13 +12919,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 03df886d51d46be4fa5dd17f16e486bb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TriviaAudioController
-  gameplayThemeClip: {fileID: 8300000, guid: 13b30fc14486e784481da13c2c7e7df6, type: 3}
-  timesUpClip: {fileID: 8300000, guid: 9e3e9c77ac44f0344ba0767ec8f7d229, type: 3}
+  setupMusicSource: {fileID: 1896624727}
+  setupMusicClip: {fileID: 8300000, guid: 1b6af6652035a114fb83828f2cacece9, type: 3}
+  setupMusicVolume: 0.15
+  setupFadeOutDuration: 0.8
+  gameplayMusicSource: {fileID: 1896624727}
+  gameplayMusicClip: {fileID: 8300000, guid: 13b30fc14486e784481da13c2c7e7df6, type: 3}
+  gameplayMusicVolume: 0.15
+  sfxSource: {fileID: 1896624727}
   correctClip: {fileID: 8300000, guid: 5b001d5b58def9244b36afb1084840e7, type: 3}
   incorrectClip: {fileID: 8300000, guid: be311778f9a81b240bc5ecc0372c5622, type: 3}
+  timesUpClip: {fileID: 8300000, guid: 9e3e9c77ac44f0344ba0767ec8f7d229, type: 3}
   victoryClip: {fileID: 8300000, guid: 10937f65dc5e89344a1f25c4fb1523b1, type: 3}
-  gameplayThemeVolume: 0.15
-  sfxVolume: 0.1
 --- !u!4 &1896624726
 Transform:
   m_ObjectHideFlags: 0
@@ -12891,6 +12946,103 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!82 &1896624727
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1896624724}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1918808900
 GameObject:
   m_ObjectHideFlags: 0

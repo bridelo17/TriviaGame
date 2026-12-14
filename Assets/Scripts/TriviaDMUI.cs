@@ -36,7 +36,6 @@ public class TriviaDMUI : MonoBehaviour
     public GameObject headerBarObject;
     public GameObject roundTurnBoxObject;
     public TextMeshProUGUI roundText;
-    public TextMeshProUGUI turnIndicatorText;
     public TextMeshProUGUI team1ScoreText;
     public TextMeshProUGUI team2ScoreText;
 
@@ -111,6 +110,9 @@ public class TriviaDMUI : MonoBehaviour
         if (hudEffects != null)
             hudEffects.ClearActiveTeam();
 
+        if (audioController != null)
+            audioController.PlaySetupMusic();
+
         isGameFinished = false;
         lastDisplayedRound = -1;
         ApplyState(UIState.Setup, isTimeUp: false);
@@ -177,7 +179,10 @@ public class TriviaDMUI : MonoBehaviour
     public void ReturnToMainMenu()
     {
         if (audioController != null)
+        {
+            audioController.FadeOutSetupMusic(0.25f);
             audioController.StopGameplayTheme();
+        }
 
         if (victoryConfetti != null)
             victoryConfetti.StopConfetti();
@@ -187,6 +192,9 @@ public class TriviaDMUI : MonoBehaviour
 
     public void OnStartGameClicked()
     {
+        if (audioController != null)
+            audioController.FadeOutSetupMusic();
+
         if (victoryConfetti != null)
             victoryConfetti.StopConfetti();
 
@@ -304,26 +312,29 @@ public class TriviaDMUI : MonoBehaviour
         timerText.color = (seconds <= 5) ? TimerUrgentColor : TimerNormalColor;
     }
 
-    private void HandleTimeUp()
+private void HandleTimeUp()
+{
+    if (timerText != null)
     {
-        if (timerText != null)
-        {
-            timerText.text = "TIME'S UP";
-            timerText.color = TimerUrgentColor;
-        }
-
-        if (hudEffects != null)
-            hudEffects.StopTimerBar(emptyBar: true);
-
-        if (juiceEffects != null)
-            juiceEffects.FlashTimeUp();
-
-        if (audioController != null)
-            audioController.PlayTimesUpSound();
-
-        ResetRevealButton();
-        ApplyState(UIState.ActiveQuestion, isTimeUp: true);
+        timerText.text = "TIME'S UP";
+        timerText.color = TimerUrgentColor;
     }
+
+    if (hudEffects != null)
+        hudEffects.StopTimerBar(emptyBar: true);
+
+    if (juiceEffects != null)
+        juiceEffects.FlashTimeUp();
+
+    if (audioController != null)
+    {
+        audioController.FadeOutGameplayTheme();
+        audioController.PlayTimesUpSound();
+    }
+
+    ResetRevealButton();
+    ApplyState(UIState.ActiveQuestion, isTimeUp: true);
+}
 
     public void OnRevealAnswerClicked()
     {
@@ -379,8 +390,6 @@ public class TriviaDMUI : MonoBehaviour
 
     private void UpdateHeader()
     {
-        string activeTeamName = (manager.currentTeamTurn == 1) ? manager.team1Name : manager.team2Name;
-
         if (roundTurnBoxObject != null)
             SetActiveSafe(roundTurnBoxObject, !isGameFinished);
 
@@ -393,9 +402,6 @@ public class TriviaDMUI : MonoBehaviour
 
         if (roundText != null)
             roundText.text = isGameFinished ? "Final" : $"Round {manager.currentRound} / {manager.totalRounds}";
-
-        if (turnIndicatorText != null)
-            turnIndicatorText.text = isGameFinished ? "Match Complete" : $"{activeTeamName}'s Turn";
 
         if (team1ScoreText != null) team1ScoreText.text = $"{manager.team1Name}: {manager.team1Score}";
         if (team2ScoreText != null) team2ScoreText.text = $"{manager.team2Name}: {manager.team2Score}";

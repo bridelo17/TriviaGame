@@ -24,8 +24,8 @@ public class TriviaStageHudEffects : MonoBehaviour
 
     [Header("Timer Progress Bar (Sharp Aesthetic)")]
     public Image timerFillImage;
-    public bool snapFillSmoothly = true;
-    public float fillSmoothSpeed = 24f;
+    public bool snapFillSmoothly = false;
+    public float fillSmoothSpeed = 30f;
 
     public Color fullTimeColor = new Color(0.13f, 0.77f, 0.62f, 1f);
     public Color midTimeColor = new Color(0.92f, 0.62f, 0.14f, 1f);

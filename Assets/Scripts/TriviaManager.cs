@@ -12,7 +12,7 @@ public enum StartingTeamMode
 public class TriviaManager : MonoBehaviour
 {
     [Header("Question Bank")]
-    public List<TriviaQuestion> allQuestions;
+    public List<TriviaQuestion> allQuestions = new List<TriviaQuestion>();
 
     [Header("Game Settings")]
     public int totalRounds = 10;
@@ -27,9 +27,10 @@ public class TriviaManager : MonoBehaviour
     public int team1Score = 0;
     public int team2Score = 0;
 
-    private List<TriviaQuestion> easyPool = new List<TriviaQuestion>();
-    private List<TriviaQuestion> mediumPool = new List<TriviaQuestion>();
-    private List<TriviaQuestion> hardPool = new List<TriviaQuestion>();
+    private readonly List<TriviaQuestion> easyPool = new List<TriviaQuestion>();
+    private readonly List<TriviaQuestion> mediumPool = new List<TriviaQuestion>();
+    private readonly List<TriviaQuestion> hardPool = new List<TriviaQuestion>();
+    private readonly HashSet<string> askedQuestionKeys = new HashSet<string>();
 
     private TriviaQuestion currentQuestion;
     private float timeRemaining;
@@ -87,6 +88,7 @@ public class TriviaManager : MonoBehaviour
         currentQuestion = null;
         isTimerRunning = false;
 
+        askedQuestionKeys.Clear();
         InitializePools();
         OnTurnReady?.Invoke();
     }
@@ -105,21 +107,43 @@ public class TriviaManager : MonoBehaviour
         }
     }
 
-    private void InitializePools()
+    public void InitializePools()
     {
         easyPool.Clear();
         mediumPool.Clear();
         hardPool.Clear();
 
+        if (allQuestions == null) return;
+
+        int addedCount = 0;
+
         foreach (var q in allQuestions)
         {
+            if (q == null || string.IsNullOrWhiteSpace(q.questionText))
+                continue;
+
+            string key = GetQuestionKey(q);
+            if (askedQuestionKeys.Contains(key))
+                continue;
+
             switch (q.difficulty)
             {
-                case Difficulty.Easy:   easyPool.Add(q); break;
-                case Difficulty.Medium: mediumPool.Add(q); break;
-                case Difficulty.Hard:   hardPool.Add(q); break;
+                case Difficulty.Easy:
+                    easyPool.Add(q);
+                    addedCount++;
+                    break;
+                case Difficulty.Medium:
+                    mediumPool.Add(q);
+                    addedCount++;
+                    break;
+                case Difficulty.Hard:
+                    hardPool.Add(q);
+                    addedCount++;
+                    break;
             }
         }
+
+        Debug.Log($"TriviaManager initialized {addedCount} questions -> Easy: {easyPool.Count}, Medium: {mediumPool.Count}, Hard: {hardPool.Count}");
     }
 
     public void SelectDifficulty(int difficultyIndex)
@@ -129,13 +153,18 @@ public class TriviaManager : MonoBehaviour
 
         if (pool.Count == 0)
         {
-            Debug.LogWarning($"No {diff} questions remaining!");
+            Debug.LogWarning($"No {diff} questions remaining in active pool!");
             return;
         }
 
         int rand = Random.Range(0, pool.Count);
         currentQuestion = pool[rand];
         pool.RemoveAt(rand);
+
+        if (currentQuestion != null)
+        {
+            askedQuestionKeys.Add(GetQuestionKey(currentQuestion));
+        }
 
         timeRemaining = questionTimeLimit;
         isTimerRunning = true;
@@ -247,5 +276,12 @@ public class TriviaManager : MonoBehaviour
             case Difficulty.Hard:   return hardPool;
             default:                return easyPool;
         }
+    }
+
+    private static string GetQuestionKey(TriviaQuestion q)
+    {
+        string diffPart = q.difficulty.ToString().ToLowerInvariant();
+        string textPart = (q.questionText ?? string.Empty).Trim().ToLowerInvariant();
+        return $"{diffPart}|{textPart}";
     }
 }
