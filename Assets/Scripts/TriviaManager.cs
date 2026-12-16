@@ -17,6 +17,8 @@ public class TriviaManager : MonoBehaviour
     [Header("Game Settings")]
     public int totalRounds = 10;
     public float questionTimeLimit = 20f;
+    public float finalRoundTimeLimit = 60f;
+    public bool enableFinalRound = true;
 
     [Header("Live Game State")]
     public string team1Name = "Team 1";
@@ -27,6 +29,11 @@ public class TriviaManager : MonoBehaviour
     public int team1Score = 0;
     public int team2Score = 0;
 
+    [Header("Final Round State")]
+    public bool isFinalRound = false;
+    public int team1Wager = 0;
+    public int team2Wager = 0;
+
     private readonly List<TriviaQuestion> easyPool = new List<TriviaQuestion>();
     private readonly List<TriviaQuestion> mediumPool = new List<TriviaQuestion>();
     private readonly List<TriviaQuestion> hardPool = new List<TriviaQuestion>();
@@ -35,6 +42,7 @@ public class TriviaManager : MonoBehaviour
     private TriviaQuestion currentQuestion;
     private float timeRemaining;
     private bool isTimerRunning;
+    private int teamsPlayedThisRound = 0;
 
     // Events for the DM UI
     public UnityEvent OnTurnReady;
@@ -42,6 +50,8 @@ public class TriviaManager : MonoBehaviour
     public UnityEvent<TriviaQuestion> OnQuestionStarted;
     public UnityEvent<float> OnTimerTick;
     public UnityEvent OnTimerExpired;
+    public UnityEvent OnFinalRoundWagerReady;
+    public UnityEvent<TriviaQuestion> OnFinalQuestionStarted;
     public UnityEvent<string> OnGameOver;
 
     private void Awake()
@@ -84,9 +94,14 @@ public class TriviaManager : MonoBehaviour
         team1Score = 0;
         team2Score = 0;
         currentRound = 1;
+        teamsPlayedThisRound = 0;
         currentTeamTurn = ResolveStartingTeam(mode);
         currentQuestion = null;
         isTimerRunning = false;
+
+        isFinalRound = false;
+        team1Wager = 0;
+        team2Wager = 0;
 
         askedQuestionKeys.Clear();
         InitializePools();
@@ -103,7 +118,7 @@ public class TriviaManager : MonoBehaviour
                 return 2;
             case StartingTeamMode.Random:
             default:
-                return Random.Range(1, 3); // 1 or 2
+                return Random.Range(1, 3);
         }
     }
 
@@ -114,8 +129,6 @@ public class TriviaManager : MonoBehaviour
         hardPool.Clear();
 
         if (allQuestions == null) return;
-
-        int addedCount = 0;
 
         foreach (var q in allQuestions)
         {
@@ -128,26 +141,23 @@ public class TriviaManager : MonoBehaviour
 
             switch (q.difficulty)
             {
-                case Difficulty.Easy:
-                    easyPool.Add(q);
-                    addedCount++;
-                    break;
-                case Difficulty.Medium:
-                    mediumPool.Add(q);
-                    addedCount++;
-                    break;
-                case Difficulty.Hard:
-                    hardPool.Add(q);
-                    addedCount++;
-                    break;
+                case Difficulty.Easy:   easyPool.Add(q); break;
+                case Difficulty.Medium: mediumPool.Add(q); break;
+                case Difficulty.Hard:   hardPool.Add(q); break;
             }
         }
+    }
 
-        Debug.Log($"TriviaManager initialized {addedCount} questions -> Easy: {easyPool.Count}, Medium: {mediumPool.Count}, Hard: {hardPool.Count}");
+    public int GetMaxWager(int teamNumber)
+    {
+        int score = teamNumber == 1 ? team1Score : team2Score;
+        return Mathf.Max(0, score);
     }
 
     public void SelectDifficulty(int difficultyIndex)
     {
+        if (isFinalRound) return;
+
         Difficulty diff = (Difficulty)difficultyIndex;
         List<TriviaQuestion> pool = GetPool(diff);
 
@@ -162,14 +172,52 @@ public class TriviaManager : MonoBehaviour
         pool.RemoveAt(rand);
 
         if (currentQuestion != null)
-        {
             askedQuestionKeys.Add(GetQuestionKey(currentQuestion));
-        }
 
         timeRemaining = questionTimeLimit;
         isTimerRunning = true;
 
         OnQuestionStarted?.Invoke(currentQuestion);
+    }
+
+    public void StartFinalRoundQuestion(int rawTeam1Wager, int rawTeam2Wager)
+    {
+        team1Wager = Mathf.Clamp(rawTeam1Wager, 0, GetMaxWager(1));
+        team2Wager = Mathf.Clamp(rawTeam2Wager, 0, GetMaxWager(2));
+
+        hardPool.RemoveAll(q => q == null || askedQuestionKeys.Contains(GetQuestionKey(q)));
+
+        if (hardPool.Count == 0)
+        {
+            Debug.LogWarning("No unasked Hard questions left for Final Round! Ending game.");
+            EndGame();
+            return;
+        }
+
+        int rand = Random.Range(0, hardPool.Count);
+        currentQuestion = hardPool[rand];
+        hardPool.RemoveAt(rand);
+        askedQuestionKeys.Add(GetQuestionKey(currentQuestion));
+
+        isFinalRound = true;
+        timeRemaining = finalRoundTimeLimit;
+        isTimerRunning = true;
+
+        OnFinalQuestionStarted?.Invoke(currentQuestion);
+    }
+
+    public void JudgeFinalRound(bool team1Correct, bool team2Correct)
+    {
+        if (!isFinalRound || currentQuestion == null) return;
+
+        isTimerRunning = false;
+
+        team1Score += team1Correct ? team1Wager : -team1Wager;
+        team2Score += team2Correct ? team2Wager : -team2Wager;
+
+        currentQuestion = null;
+        OnScoreChanged?.Invoke();
+        EndGame();
     }
 
     public void ToggleTimerPause()
@@ -209,7 +257,7 @@ public class TriviaManager : MonoBehaviour
 
     public void JudgeAnswer(bool isCorrect)
     {
-        if (currentQuestion == null) return;
+        if (isFinalRound || currentQuestion == null) return;
 
         isTimerRunning = false;
         int delta = CalculatePoints(currentQuestion.difficulty, isCorrect);
@@ -218,33 +266,45 @@ public class TriviaManager : MonoBehaviour
         else team2Score += delta;
 
         currentQuestion = null;
+        teamsPlayedThisRound++;
         AdvanceTurn();
     }
 
     private void AdvanceTurn()
     {
-        if (currentTeamTurn == 1)
+        if (teamsPlayedThisRound < 2)
         {
-            currentTeamTurn = 2;
+            currentTeamTurn = (currentTeamTurn == 1) ? 2 : 1;
             OnTurnReady?.Invoke();
+            return;
         }
-        else
+
+        teamsPlayedThisRound = 0;
+
+        if (currentRound >= totalRounds)
         {
-            if (currentRound >= totalRounds)
+            if (enableFinalRound && hardPool.Count > 0)
             {
-                EndGame();
+                isFinalRound = true;
+                OnFinalRoundWagerReady?.Invoke();
             }
             else
             {
-                currentRound++;
-                currentTeamTurn = 1;
-                OnTurnReady?.Invoke();
+                EndGame();
             }
+        }
+        else
+        {
+            currentRound++;
+            currentTeamTurn = ResolveStartingTeam(startingTeamMode);
+            OnTurnReady?.Invoke();
         }
     }
 
     private void EndGame()
     {
+        isFinalRound = false;
+
         string result;
         if (team1Score > team2Score)
             result = $"{team1Name} Wins! ({team1Score} to {team2Score})";

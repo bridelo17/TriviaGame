@@ -180,10 +180,8 @@ public class TriviaUIStyler : EditorWindow
 
         foreach (Button btn in allButtons)
         {
-            TMP_Text label = btn.GetComponentInChildren<TextMeshProUGUI>(true);
+            TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
             string identifier = (btn.gameObject.name + " " + (label != null ? label.text : "")).ToLowerInvariant();
-
-            Color baseColor = GetButtonBaseColor(identifier);
 
             if (btn.targetGraphic != null)
             {
@@ -193,15 +191,7 @@ public class TriviaUIStyler : EditorWindow
             }
 
             btn.transition = Selectable.Transition.ColorTint;
-            ColorBlock cb = btn.colors;
-            cb.normalColor = baseColor;
-            cb.highlightedColor = Color.Lerp(baseColor, Color.white, 0.20f);
-            cb.pressedColor = Color.Lerp(baseColor, Color.black, 0.28f);
-            cb.selectedColor = baseColor;
-            cb.disabledColor = new Color(baseColor.r, baseColor.g, baseColor.b, 0.35f);
-            cb.colorMultiplier = 1f;
-            cb.fadeDuration = 0.08f;
-            btn.colors = cb;
+            btn.colors = BuildButtonColorBlock(identifier);
 
             if (label != null)
             {
@@ -228,6 +218,32 @@ public class TriviaUIStyler : EditorWindow
         Debug.Log($"Styled {allTexts.Length} text components and {allButtons.Length} buttons.");
     }
 
+    private static ColorBlock BuildButtonColorBlock(string id)
+    {
+        ColorBlock cb = ColorBlock.defaultColorBlock;
+        cb.colorMultiplier = 1f;
+        cb.fadeDuration = 0.08f;
+
+        if (id.Contains("incorrect") || id.Contains("wrong"))
+        {
+            Color normal = Hex("#DC2626");
+            cb.normalColor = normal;
+            cb.highlightedColor = new Color(0.95f, 0.35f, 0.35f, 1f);
+            cb.pressedColor = new Color(0.55f, 0.06f, 0.06f, 1f);
+            cb.selectedColor = normal;
+            cb.disabledColor = new Color(normal.r, normal.g, normal.b, 0.5f);
+            return cb;
+        }
+
+        Color baseColor = GetButtonBaseColor(id);
+        cb.normalColor = baseColor;
+        cb.highlightedColor = Color.Lerp(baseColor, Color.white, 0.20f);
+        cb.pressedColor = Color.Lerp(baseColor, Color.black, 0.28f);
+        cb.selectedColor = baseColor;
+        cb.disabledColor = new Color(baseColor.r, baseColor.g, baseColor.b, 0.35f);
+        return cb;
+    }
+
     private static bool IsDisplayText(TMP_Text tmp)
     {
         return tmp.GetComponentInParent<Button>() != null ||
@@ -237,14 +253,14 @@ public class TriviaUIStyler : EditorWindow
 
     private static Color GetButtonBaseColor(string id)
     {
-        if (id.Contains("easy"))                                    return Hex("#1E8E5A");
-        if (id.Contains("medium"))                                  return Hex("#D97706");
-        if (id.Contains("hard"))                                    return Hex("#C83232");
-        if (id.Contains("correct") || id.Contains("right"))         return Hex("#16A34A");
-        if (id.Contains("wrong") || id.Contains("incorrect"))       return Hex("#DC2626");
-        if (id.Contains("end timer") || id.Contains("end early"))   return Hex("#9333EA");
+        if (id.Contains("easy"))                                       return Hex("#1E8E5A");
+        if (id.Contains("medium"))                                     return Hex("#D97706");
+        if (id.Contains("hard"))                                       return Hex("#C83232");
+        if (id.Contains("incorrect") || id.Contains("wrong"))          return Hex("#DC2626");
+        if (id.Contains("correct") || id.Contains("right"))            return Hex("#16A34A");
+        if (id.Contains("end timer") || id.Contains("end early"))      return Hex("#9333EA");
         if (id.Contains("start") || id.Contains("play") || id.Contains("again"))
-                                                                    return Hex("#F76900");
+                                                                       return Hex("#F76900");
         return Hex("#334155");
     }
 
