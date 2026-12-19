@@ -7288,10 +7288,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -9113,7 +9113,7 @@ MonoBehaviour:
     -0 for Wrong\r\n    Medium: +2 for Correct | -1 for Wrong\r\n    Hard: +4 for
     Correct | -2 for Wrong\n\nYour team will have a set amount of time to answer
     the question. If you do not provide an answer when the timer is up then you will
-    receive the penalty for an incorrect answer. \n\nYou CANNOT pick the same time
+    receive the penalty for an incorrect answer. \n\nYou CANNOT pick the same type
     of question two turns in a row. \nExample: If you pick easy on your first turn
     you must pick medium or hard on your next turn.\n\nAfter all the regular rounds
     are over there will be one final round. Each team will wager their points Jeopardy
